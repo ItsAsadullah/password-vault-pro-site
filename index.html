@@ -3,35 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Password Vault Pro — Private password manager for Chrome</title>
-  <meta name="description" content="Password Vault Pro is a zero-knowledge password manager for Google Chrome with encrypted sync to your own Google Drive." />
+  <title>Password Vault Pro — Zero-Knowledge Password Manager</title>
+  <meta name="description" content="Password Vault Pro is a zero-knowledge password manager for Chrome, Brave, Edge and Opera with encrypted sync to your own Google Drive." />
   <link rel="icon" href="icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="wrap brand"><img src="icon.png" alt="" width="36" height="36" /> <span>Password Vault Pro</span></div>
+    <div class="wrap nav">
+      <div class="brand"><img src="icon.png" alt="" width="34" height="34" /> <span>Password Vault Pro</span></div>
+      <div class="nav-links">
+        <a href="https://github.com/ItsAsadullah/password-vault-pro-site/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
   </header>
   <main class="wrap">
     <section class="hero">
+      <div class="badge" id="ver-badge">Latest Release · v1.0.5</div>
       <h1>Your passwords. Encrypted. In your own Google Drive.</h1>
-      <p>Password Vault Pro is a zero-knowledge password manager for Google Chrome. Everything is encrypted on your device with your master password before it is synced to a hidden folder in your own Google Drive. There is no server and no account with us.</p>
+      <p>Password Vault Pro is a zero-knowledge password manager for Chrome, Brave, Edge and Opera. Everything is encrypted on your device with your master password before syncing to a hidden folder in your own Google Drive — no third-party server required.</p>
+      <div class="cta-row">
+        <a id="dl-btn" class="btn-primary" href="https://github.com/ItsAsadullah/password-vault-pro-site/releases/latest">
+          ⬇ Download Latest Release (ZIP)
+        </a>
+        <a class="btn-secondary" href="https://github.com/ItsAsadullah/password-vault-pro-site/releases" target="_blank" rel="noopener">
+          View All Releases on GitHub
+        </a>
+      </div>
     </section>
+
+    <section class="install-box">
+      <h2>Quick Installation (Chrome, Brave, Edge, Opera)</h2>
+      <ol class="steps">
+        <li>Download the latest <code>.zip</code> file above and extract (unzip) it to a permanent folder on your computer (for example <code>D:\PasswordVaultPro</code>).</li>
+        <li>Open your browser and go to <code>chrome://extensions</code> (or <code>brave://extensions</code> / <code>edge://extensions</code>).</li>
+        <li>Turn on <strong>Developer mode</strong> in the top-right corner, click <strong>Load unpacked</strong>, and select the extracted folder.</li>
+        <li>Sign in with Google, set your Master Password, and save your Recovery Key in a safe place.</li>
+      </ol>
+    </section>
+
     <section class="grid">
-      <div class="card"><h3>Zero-knowledge</h3><p>AES-256-GCM encryption with a key derived from your master password (PBKDF2-SHA256, 600,000 rounds). Nobody else can read your data.</p></div>
-      <div class="card"><h3>Your own Google Drive</h3><p>An encrypted copy is stored in the hidden app data folder of your Google Drive, with daily backups. The extension cannot see any of your other files.</p></div>
-      <div class="card"><h3>Autofill &amp; save</h3><p>Fill logins on the right websites only, save new passwords, generate strong ones and keep 2FA codes in one place.</p></div>
-      <div class="card"><h3>Recovery key</h3><p>A personal recovery key lets you regain access if you ever forget your master password.</p></div>
+      <div class="card"><h3>Zero-knowledge</h3><p>AES-256-GCM encryption with a key derived from your master password (PBKDF2-SHA256, 600,000 rounds) plus Sealed Inbox saving while locked.</p></div>
+      <div class="card"><h3>Your own Google Drive</h3><p>An encrypted copy is stored in the hidden app data folder of your Google Drive, with 30 days of automatic snapshots.</p></div>
+      <div class="card"><h3>Smart autofill &amp; save</h3><p>Non-overlapping draggable autofill menu, automatic account creation &amp; login detection, password generator, and built-in 2FA (TOTP) codes.</p></div>
+      <div class="card"><h3>Recovery key</h3><p>A personal recovery key lets you regain access without losing data if you ever forget your master password.</p></div>
     </section>
+
     <section>
       <h2>Google permissions</h2>
       <ul>
-        <li><code>drive.appdata</code> — store and read the extension's own encrypted vault file in your Drive's hidden app data folder.</li>
+        <li><code>drive.appdata</code> — store and read only the extension's own encrypted vault file in your Drive's hidden app data folder.</li>
         <li><code>userinfo.email</code> — show which Google account your vault is synced with.</li>
       </ul>
       <p>Read the full <a href="privacy.html">Privacy Policy</a>.</p>
     </section>
   </main>
-  <footer class="wrap">© 2026 Password Vault Pro · <a href="privacy.html">Privacy Policy</a> · Contact: <a href="mailto:angrycreation@gmail.com">angrycreation@gmail.com</a></footer>
+  <footer class="wrap">© 2026 Password Vault Pro · <a href="https://github.com/ItsAsadullah/password-vault-pro-site/releases">Releases</a> · <a href="privacy.html">Privacy Policy</a> · Contact: <a href="mailto:angrycreation@gmail.com">angrycreation@gmail.com</a></footer>
+  <script>
+    fetch('https://api.github.com/repos/ItsAsadullah/password-vault-pro-site/releases/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel) return;
+        const badge = document.getElementById('ver-badge');
+        if (badge && rel.tag_name) badge.textContent = 'Latest Release · ' + rel.tag_name;
+        const zip = (rel.assets || []).find((a) => a.name && a.name.endsWith('.zip'));
+        const btn = document.getElementById('dl-btn');
+        if (btn && zip && zip.browser_download_url) {
+          btn.href = zip.browser_download_url;
+          btn.textContent = '⬇ Download ' + rel.tag_name + ' (ZIP)';
+        }
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
